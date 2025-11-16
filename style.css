@@ -1,0 +1,284 @@
+/* Базовые стили */
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 { font-size: 3rem; margin-bottom: 10px; color: #FFD700; }
+h2 { font-size: 2rem; margin-bottom: 20px; }
+p, li, label { font-size: 1.2rem; font-weight: 500; }
+strong, .mainQuestion { color: #FFD700; }
+
+section {
+    margin: 20px auto;
+    padding: 30px 40px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    max-width: 800px;
+}
+
+/* Кнопки */
+button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+#hostBtn { background-color: #0288d1; color: #fff; }
+#playerBtn { background-color: #c2185b; color: #fff; }
+.centerBtn { display: block; margin: 0 auto 20px auto; background-color: #00bcd4; color: #000; }
+
+.roleContainer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.roleCard {
+    width: calc(50% - 20px);
+    background-color: #2c2c2c;
+    color: #fff;
+    border-radius: 12px;
+    margin: 10px;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-align: center;
+    font-size: 1.1rem;
+}
+
+.roleCard:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+#questionButtons button {
+    background-color: #6a1b9a;
+    color: #fff;
+    min-width: 140px;
+    font-size: 1rem;
+    margin: 5px;
+}
+
+/* Модальные окна */
+#modal {
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+}
+
+#modalContent {
+    background: #1f1f1f;
+    color: #fff;
+    padding: 30px 40px;
+    border-radius: 15px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align:left;
+    scrollbar-width: none; /* Firefox */
+}
+
+#modalContent::-webkit-scrollbar { display: none; }
+
+.mainQuestion {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.subQuestion {
+    margin-left: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.hidden { display: none; }
+
+#title, #playerSelection, #roundSelection, #questionButtons { text-align: center; }
+
+/* Селектор количества участников */
+.playerCountSelector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.svgBtn {
+    width: 50px;
+    height: 50px;
+    background-color: #00bcd4;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 10px;
+    transition: all 0.2s;
+    padding:0;
+}
+
+.svgBtn svg { width: 60%; height: 60%; }
+.svgBtn:hover { transform: scale(1.1); }
+
+#playerCountDisplay {
+    min-width: 40px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    display: inline-block;
+}
+
+#playerCountDiv p { margin-bottom: 5px; font-size: 1.2rem; }
+
+/* Кнопки раундов */
+#roundButtonsContainer {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.roundBtn {
+    background-color: #f9a825;
+    color:#000;
+    font-weight:600;
+    min-width:120px;
+}
+
+.roundBtn.active {
+    box-shadow: 0 0 10px #fff inset;
+    transform: scale(1.05);
+}
+
+/* Новый стиль для блоков Тем и Таймеров */
+#topicsContainer, #timersContainer {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 12px;
+}
+
+#topicsContainer h2, #timersContainer h2 {
+    color: #FFD700;
+    margin-bottom: 10px;
+}
+
+#topicsButtons, #playerTimers {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+#topicsButtons button, #playerTimers button {
+    background-color: #6a1b9a;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#topicsButtons button:hover, #playerTimers button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Кнопка возврата в левый верхний угол */
+#backBtn {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    background-color: #ff5722;
+    color: #fff;
+    border:none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    cursor: pointer;
+    z-index: 1001;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+#backBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+/* Адаптив для мобильных устройств */
+@media (max-width: 768px) {
+    section { padding: 20px 15px; }
+
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.6rem; }
+    p, li, label { font-size: 1rem; }
+    .mainQuestion { font-size: 1.1rem; }
+
+    .roleCard {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+        font-size: 1rem;
+        padding: 15px;
+    }
+
+    #topicsButtons button, #playerTimers button, .roundBtn, button {
+        font-size: 0.95rem;
+        padding: 10px;
+        min-width: 100px;
+    }
+
+    #roundButtonsContainer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .playerCountSelector {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .svgBtn { width: 40px; height: 40px; }
+
+    #modalContent { padding: 20px; width: 95%; max-height: 90vh; }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; }
+    p, li, label { font-size: 0.95rem; }
+
+    .roleCard { padding: 12px; font-size: 0.95rem; }
+    #topicsButtons button, #playerTimers button, .roundBtn, button {
+        font-size: 0.9rem;
+        padding: 8px;
+        min-width: 90px;
+    }
+}

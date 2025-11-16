@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Политические Дебаты</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section id="title">
+    <h1>Политические Дебаты</h1>
+    <p>Игра для 2-10 человек. Каждый игрок получает случайную политическую роль и отвечает на вопросы по разным темам. Ваша цель — убедить ведущего и выиграть дебаты!</p>
+</section>
+
+<section id="playerSelection">
+    <h2>Выбор роли</h2>
+    <button id="hostBtn">Ведущий</button>
+    <button id="playerBtn">Участник</button>
+    <div id="playerOptions"></div>
+</section>
+
+<section id="playerCountDiv" class="hidden">
+    <p>Количество участников</p>
+    <div class="playerCountSelector">
+        <button id="decreaseCount" class="svgBtn">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M100 76C100 89.2548 89.2548 100 76 100L24 100C10.7452 100 0 89.2548 0 76L0 24C0 10.7452 10.7452 0 24 0H76C89.2548 0 100 10.7452 100 24V76Z" fill="black"/>
+                <path d="M29.6957 52.9373C27.4348 51.6319 27.4348 48.3681 29.6957 47.0627L61.913 28.4595C64.1739 27.154 67 28.7858 67 31.3968V68.6032C67 71.2142 64.1739 72.846 61.913 71.5405L29.6957 52.9373Z" fill="#D9D9D9"/>
+            </svg>
+        </button>
+        <span id="playerCountDisplay">2</span>
+        <button id="increaseCount" class="svgBtn">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0 24C0 10.7452 10.7452 0 24 0H76C89.2548 0 100 10.7452 100 24V76C100 89.2548 89.2548 100 76 100H24C10.7452 100 0 89.2548 0 76V24Z" fill="black"/>
+                <path d="M70.3043 47.0627C72.5652 48.3681 72.5652 51.6319 70.3043 52.9373L38.087 71.5405C35.8261 72.846 33 71.2142 33 68.6032V31.3968C33 28.7858 35.8261 27.154 38.087 28.4595L70.3043 47.0627Z" fill="#D9D9D9"/>
+            </svg>
+        </button>
+    </div>
+</section>
+
+<section id="roundSelection" class="hidden">
+    <h2>Выбор раунда</h2>
+    <div id="roundButtonsContainer">
+        <button class="roundBtn">Раунд 1</button>
+        <button class="roundBtn">Раунд 2</button>
+        <button class="roundBtn">Раунд 3</button>
+        <button class="roundBtn">Раунд 4</button>
+    </div>
+</section>
+
+<section id="questionButtons">
+</section>
+
+<div id="modal">
+    <div id="modalContent">
+        <h3 id="mainQ"></h3>
+        <div id="subQ"></div>
+        <button onclick="closeModal()">Закрыть</button>
+    </div>
+</div>
+
+<script src="topic.js"></script>
+<script src="hardQuestions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
